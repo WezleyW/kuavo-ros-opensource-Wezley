@@ -1,0 +1,65 @@
+<launch>
+  <arg name="use_whole_body_ik_reference" default="false"/>
+  <!-- Compatibility alias only; both paths use the upstream controller plugin. -->
+  <arg name="absolute_ik" default="$(arg use_whole_body_ik_reference)"/>
+  <arg name="scene" default="basic"/>
+  <arg name="robot_version" value="$(eval {'basic': '62', 'basic_heiman': '400062', 'box_carry': '400062', 'sort_box': '400062'}[arg('scene')])"/>
+  <arg name="scene_file" value="$(eval find('kuavo_assets') + '/models/biped_s' + str(arg('robot_version')) + '/xml/' + {'basic': 'scene.xml', 'basic_heiman': 'scene_heiman.xml', 'box_carry': 'scene_box_carry.xml', 'sort_box': 'scene_sort_box.xml'}[arg('scene')])"/>
+  <env name="ROBOT_VERSION" value="$(arg robot_version)"/>
+  <arg name="base_locked" default="true"/>
+  <arg name="reference_transport" default="shm"/>
+  <arg name="rviz" default="true"/>
+  <arg name="use_joystick" default="true"/>
+  <arg name="use_vr_control" default="true"/>
+  <arg name="output_system_info" default="true"/>
+  <arg name="enable_cameras" default="$(eval arg('scene') != 'basic')"/>
+  <!-- Scene initial pose for either controller mode, degrees.
+       false keeps upstream's startup pose and skips head initialization. -->
+  <arg name="use_scene_initial_pose" default="true"/>
+  <arg name="initial_knee" default="0.0"/>
+  <arg name="initial_leg" default="0.0"/>
+  <arg name="initial_waist_pitch" default="0.0"/>
+  <arg name="initial_waist_yaw" default="0.0"/>
+  <arg name="initial_head_yaw" default="0.0"/>
+  <arg name="initial_head_pitch" default="0.0"/>
+  <arg name="enable_vr_bag_recording" default="true"/>
+  <arg name="bag_output_dir" default="$(find kuavo_sim_scenarios)/../../rosbag"/>
+
+  <group if="$(arg absolute_ik)">
+    <include file="$(find humanoid_controllers)/launch/load_kuavo_mujoco_velocity_ik.launch">
+      <arg name="robot_version" value="$(arg robot_version)"/>
+      <arg name="base_locked" value="$(arg base_locked)"/>
+      <arg name="reference_transport" value="$(arg reference_transport)"/>
+    </include>
+  </group>
+  <group unless="$(arg absolute_ik)">
+    <include file="$(find humanoid_controllers)/launch/load_kuavo_mujoco_sim_wheel.launch">
+      <arg name="robot_version" value="$(arg robot_version)"/>
+      <arg name="rviz" value="$(arg rviz)"/>
+      <arg name="use_joystick" value="$(arg use_joystick)"/>
+      <arg name="use_vr_control" value="$(arg use_vr_control)"/>
+      <arg name="output_system_info" value="$(arg output_system_info)"/>
+    </include>
+  </group>
+  <!-- Loaded after upstream includes: override only the model scene and its
+       optional initial joint positions, leaving upstream launch files intact. -->
+  <param name="/legged_robot_scene_param" value="$(arg scene_file)"/>
+  <param name="/run_mujoco_camera" value="$(arg enable_cameras)" type="bool"/>
+  <param name="/kuavo_sim_scenarios/scene" value="$(arg scene)"/>
+  <rosparam if="$(arg use_scene_initial_pose)" param="/simulation_initial_lower_arm_joint_state" subst_value="true">$(eval str([float(arg('initial_knee')) * 0.017453292519943295, float(arg('initial_leg')) * 0.017453292519943295, float(arg('initial_waist_pitch')) * 0.017453292519943295, float(arg('initial_waist_yaw')) * 0.017453292519943295] + [0.0] * 14))</rosparam>
+  <!-- Only the new absolute scene path returns the pitch chain on clutch lock.
+       Explicit false prevents a previous scene's global flag leaking to MPC. -->
+  <param name="/kuavo_sim_scenarios/return_torso_to_initial_on_lock"
+         value="$(eval arg('absolute_ik') and arg('use_scene_initial_pose'))" type="bool"/>
+  <!-- Head commands use the upstream independent topic after startup is done. -->
+  <node if="$(arg use_scene_initial_pose)" pkg="kuavo_sim_scenarios"
+        type="initialize_head_pose.py" name="scene_initial_head_pose"
+        output="screen" respawn="false">
+    <param name="yaw_deg" value="$(arg initial_head_yaw)" type="double"/>
+    <param name="pitch_deg" value="$(arg initial_head_pitch)" type="double"/>
+  </node>
+  <include if="$(eval arg('absolute_ik') and arg('enable_vr_bag_recording'))"
+           file="$(find kuavo_sim_scenarios)/launch/vr_rosbag_recording.launch">
+    <arg name="output_dir" value="$(arg bag_output_dir)"/>
+  </include>
+</launch>

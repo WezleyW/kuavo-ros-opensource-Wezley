@@ -1,0 +1,40 @@
+<launch>
+  <arg name="use_whole_body_ik_reference" default="false"/>
+  <arg name="absolute_ik" default="$(arg use_whole_body_ik_reference)"/>
+  <arg name="base_locked" default="true"/>
+  <arg name="reference_transport" default="shm"/>
+  <arg name="rviz" default="true"/>
+  <arg name="use_joystick" default="true"/>
+  <arg name="use_vr_control" default="true"/>
+  <arg name="output_system_info" default="true"/>
+  <arg name="enable_cameras" default="false"/>
+  <arg name="use_scene_initial_pose" default="true"/>
+  <arg name="initial_knee" default="0.0"/>
+  <arg name="initial_leg" default="0.0"/>
+  <arg name="initial_waist_pitch" default="0.0"/>
+  <arg name="initial_waist_yaw" default="0.0"/>
+  <arg name="initial_head_yaw" default="0.0"/>
+  <arg name="initial_head_pitch" default="0.0"/>
+  <arg name="enable_vr_bag_recording" default="true"/>
+  <arg name="bag_output_dir" default="$(find kuavo_sim_scenarios)/../../rosbag"/>
+  <include file="$(find kuavo_sim_scenarios)/launch/simulation.launch">
+    <arg name="scene" value="basic"/>
+    <arg name="absolute_ik" value="$(arg absolute_ik)"/>
+    <arg name="base_locked" value="$(arg base_locked)"/>
+    <arg name="reference_transport" value="$(arg reference_transport)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+    <arg name="use_joystick" value="$(arg use_joystick)"/>
+    <arg name="use_vr_control" value="$(arg use_vr_control)"/>
+    <arg name="output_system_info" value="$(arg output_system_info)"/>
+    <arg name="enable_cameras" value="$(arg enable_cameras)"/>
+    <arg name="use_scene_initial_pose" value="$(arg use_scene_initial_pose)"/>
+    <arg name="initial_knee" value="$(arg initial_knee)"/>
+    <arg name="initial_leg" value="$(arg initial_leg)"/>
+    <arg name="initial_waist_pitch" value="$(arg initial_waist_pitch)"/>
+    <arg name="initial_waist_yaw" value="$(arg initial_waist_yaw)"/>
+    <arg name="initial_head_yaw" value="$(arg initial_head_yaw)"/>
+    <arg name="initial_head_pitch" value="$(arg initial_head_pitch)"/>
+    <arg name="enable_vr_bag_recording" value="$(arg enable_vr_bag_recording)"/>
+    <arg name="bag_output_dir" value="$(arg bag_output_dir)"/>
+  </include>
+</launch>

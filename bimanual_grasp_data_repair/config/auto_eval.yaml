@@ -1,0 +1,60 @@
+# 每个 checkpoint 独立执行 rounds 轮，第 i 轮使用 seed + i - 1。
+rounds: 100
+gui: false  # 显示 MuJoCo 窗口。false 时仍渲染策略需要的相机画面。
+seed: 2027
+output_dir: bimanual_grasp_data_repair/results/policy_evaluations  # 相对项目根目录，也可填绝对路径。
+resume: true  # 同一 checkpoint、同起始 seed 只补缺轮；换 seed 清理该次旧结果。false 开启独立测评。
+
+box_position_std: [0.025, 0.025, 0.05]  # 箱子初始 X、Y、yaw 的标准差，依次为 m、m、rad。
+box_position_threshold: [0.05, 0.05, 0.15]  # 箱子初始 X、Y、yaw 偏差裁剪上限，依次为 m、m、rad。
+target_position_std: [0, 0]  # 目标盒初始世界 X、Y 偏移标准差，单位 m。均为 0 时位置固定。
+target_position_threshold: [0, 0]  # 目标盒初始 X、Y 偏移裁剪上限，单位 m。
+
+# 支持单个路径或路径列表，按顺序测评。相对路径以 LeTools-Learning 根目录为基准。
+# 策略类型和其余推理参数取自 LeTools-Learning/configs/deploy/deploy.yaml。
+pretrained_path:
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_relative_pose_correction_20261202_235814/checkpoints/020000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_relative_pose_correction_20261202_235814/checkpoints/040000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_relative_pose_correction_20261202_235814/checkpoints/060000
+  # - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_relative_pose_correction_20261202_235814/checkpoints/080000
+  # - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_relative_pose_correction_20261202_235814/checkpoints/100000
+
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/020000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/040000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/060000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/080000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/100000
+
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/020000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/040000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/060000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/080000
+  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/100000
+
+
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/030000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/040000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/050000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/060000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/070000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/080000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/090000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_preserve_pinch_20261129_011734/checkpoints/100000
+
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/030000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/040000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/050000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/060000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/070000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/080000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/090000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_repaired_endpoint_fixed_grasp_20261130_135635/checkpoints/100000
+
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/030000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/040000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/050000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/060000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/070000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/080000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/090000
+  #  - /home/wezley/LeTools-Learning/outputs/train/act_20261126_192857_original_20261201_185702/checkpoints/100000

@@ -1,0 +1,133 @@
+{
+  "schema_version": 3,
+  "source": "two original Quest demonstrations, 2026-11-12",
+  "caveat": "pilot variation model; two demos do not identify a population distribution or separate intent, noise and slip",
+  "raw_command_gap_median_m": 0.2685249611375429,
+  "nominal_tcp_gap_m": 0.4166246698836841,
+  "demonstrated_hand_base_rotations": [
+    [
+      [
+        0.08655823683255681,
+        -0.09277981100298067,
+        0.9919171227006262
+      ],
+      [
+        -0.06285460593242324,
+        0.9931618432546293,
+        0.0983811547815219
+      ],
+      [
+        -0.9942620228840674,
+        -0.07086225916041042,
+        0.08013469958241592
+      ]
+    ],
+    [
+      [
+        -0.009537669131092922,
+        -0.11976994167458911,
+        0.9927558581740075
+      ],
+      [
+        0.12946158098915214,
+        -0.9845931749869477,
+        -0.11754139193029008
+      ],
+      [
+        0.9915385680422795,
+        0.12740267203001035,
+        0.024896329935928687
+      ]
+    ]
+  ],
+  "demonstrated_hand_base_asymmetry_m": [
+    [
+      0.0047847938504561914,
+      -0.0,
+      -0.004274001030269289
+    ],
+    [
+      -0.0047847938504561914,
+      0.0,
+      0.004274001030269289
+    ]
+  ],
+  "nominal_orientation_source": "almost_perfect actual FK, 2.4-4.4s; SO(3) means, no trajectory replay",
+  "pinch_extra_margin_m": 0.005,
+  "reach_noise_scale": 0.35,
+  "smoothing_time_s": 0.3,
+  "correction_memory_s": 5.0,
+  "randomization_source": "user-specified scales and thresholds, 2026-11-17",
+  "cumulative_noise_scale": 1.0,
+  "cumulative_common_position_std": [
+    0.005,
+    0.005,
+    0.005
+  ],
+  "cumulative_common_position_threshold": [
+    0.035,
+    0.035,
+    0.035
+  ],
+  "cumulative_relative_position_std": [
+    0.02,
+    0.02,
+    0.02
+  ],
+  "cumulative_relative_position_threshold": [
+    0.1,
+    0.1,
+    0.1
+  ],
+  "cumulative_common_rotation_std": [
+    0.01,
+    0.01,
+    0.01
+  ],
+  "cumulative_common_rotation_threshold": [
+    0.08,
+    0.08,
+    0.08
+  ],
+  "cumulative_relative_rotation_std": [
+    0.05,
+    0.05,
+    0.05
+  ],
+  "cumulative_relative_rotation_threshold": [
+    0.3,
+    0.3,
+    0.3
+  ],
+  "cumulative_yaw_std": 0.05,
+  "cumulative_yaw_threshold": 3.0,
+  "pinch_mean": 0.0790498543730706,
+  "pinch_threshold": 0.007,
+  "grasp_std": [
+    0.015,
+    0.015
+  ],
+  "grasp_threshold": [
+    0.03,
+    0.03
+  ],
+  "box_position_yaw_unit": "rad",
+  "box_position_std": [
+    0.0,
+    0.0,
+    0.05235987755982989
+  ],
+  "box_position_threshold": [
+    0.03,
+    0.03,
+    0.15707963267948966
+  ],
+  "target_position_std": [
+    0.01,
+    0.01
+  ],
+  "target_position_threshold": [
+    0.03,
+    0.03
+  ]
+}

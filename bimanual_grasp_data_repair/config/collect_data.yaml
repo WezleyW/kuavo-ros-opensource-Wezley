@@ -1,0 +1,31 @@
+# 在 bimanual_grasp_data_repair 目录运行 ./collect_data.sh 默认读取本文件。路径可相对于 kuavo-ros-opensource 根目录填写。
+rounds: 50  # 整批目标成功条数，包含续采前已归档的成功数据。
+seed: 331   # 新批次首次尝试的 seed。此后每尝试一次加 1。
+
+data_path: bimanual_grasp_data_repair/results/rosbag  # 新批次写入此目录下的 auto_sort_box/auto_sort_box_<时间戳>。
+
+resume: false  # true 时续采下方指定的批次；false 时新建带时间戳的批次。
+origin_data_path: null  # 续采时必填，指向包含 config.json 和 summary.json 的原批次目录。
+
+# 累计漂移的 std 是噪声强度，每步新增噪声的标准差按 sqrt(步长秒数) 缩放。
+# threshold 为正负对称的逐分量软限幅。续采沿用该批 config.json 已记录的采样参数。
+cumulative_noise_scale: 1  # 五类累计漂移的强度倍率，0 关闭累计漂移。
+cumulative_common_position_std: [0.005, 0.005, 0.005]  # 双手共同平移，世界 XYZ，m/√s。
+cumulative_common_position_threshold: [0.035, 0.035, 0.035]  # 共同平移各轴上限，m。
+cumulative_relative_position_std: [0.020, 0.020, 0.020]  # 两手相对平移，左手 TCP 坐标系 XYZ，m/√s。
+cumulative_relative_position_threshold: [0.100, 0.100, 0.100]  # 双手相对位移各轴总偏差上限，m。
+cumulative_common_rotation_std: [0.01, 0.01, 0.01]  # 双手共同旋转的三个旋转向量分量，rad/√s。
+cumulative_common_rotation_threshold: [0.08, 0.08, 0.08]  # 共同旋转各分量上限，rad。
+cumulative_relative_rotation_std: [0.05, 0.05, 0.05]  # 双手相对旋转的三个旋转向量分量，rad/√s。
+cumulative_relative_rotation_threshold: [0.3, 0.3, 0.3]  # 相对旋转各分量上限，rad。
+cumulative_yaw_std: 0.05  # 腰部 yaw 意图的漂移强度，rad/√s。
+cumulative_yaw_threshold: 0.3  # 腰部 yaw 意图的偏差上限，rad。
+
+grasp_std: [0.015, 0.015]  # 箱侧抓持点前后 X、上下 Z 的高斯标准差，左右手独立，m。
+grasp_threshold: [0.030, 0.030]  # 抓持点 X、Z 偏移的裁剪上限，m。
+pinch_mean: 0.08  # 每只手向箱内夹紧的位置指令偏置中心，m。
+pinch_threshold: 0.02  # 均匀采样半宽，m；每只手独立采样 pinch_mean ± pinch_threshold。
+box_position_std: [0.025, 0.025, 0.05]  # 箱子初始 X、Y、yaw 的标准差，依次为 m、m、rad。
+box_position_threshold: [0.05, 0.05, 0.15]  # 箱子初始 X、Y、yaw 偏差裁剪上限，m、m、rad。
+target_position_std: [0, 0]  # 目标盒初始世界 X、Y 偏移标准差，m；均为 0 时位置固定。
+target_position_threshold: [0, 0]  # 目标盒初始 X、Y 偏移裁剪上限，m。

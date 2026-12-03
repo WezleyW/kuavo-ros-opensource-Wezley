@@ -1,0 +1,27 @@
+<launch>
+  <arg name="scene_file"/>
+  <!-- Keep the compiled simulator and stock LeTools wire types on distinct topics. -->
+  <group>
+    <remap from="/sensors_data_raw" to="/sort_box_evaluation/native/sensors_data_raw"/>
+    <remap from="/sg100_hand_state" to="/sort_box_evaluation/native/sg100_hand_state"/>
+    <remap from="/sg100_hand_command" to="/sort_box_evaluation/native/sg100_hand_command"/>
+    <include file="$(find kuavo_sim_scenarios)/launch/sort_box.launch">
+      <!-- The evaluation bridge delivers LeTools joint targets to the fixed-base controller. -->
+      <arg name="use_whole_body_ik_reference" value="true"/>
+      <arg name="reference_transport" value="ros"/>
+      <arg name="initial_head_pitch" value="20"/>
+      <arg name="enable_cameras" value="true"/>
+      <arg name="enable_vr_bag_recording" value="false"/>
+    </include>
+  </group>
+  <param name="/legged_robot_scene_param" value="$(arg scene_file)"/>
+  <rosparam param="/simulation_initial_lower_arm_joint_state">
+    [0,0,0,0, -0.6,0,0,-1.0,0,0,0, -0.6,0,0,-1.0,0,0,0]
+  </rosparam>
+  <param name="/auto_collect/initial_state/enabled" value="true" type="bool"/>
+  <!-- The evaluation supervisor owns roslaunch and tears it down on exit.
+       A human may load the checkpoint long after the simulator is ready. -->
+  <param name="/auto_collect/initial_state/max_hold_wall_s" value="0" type="double"/>
+  <param name="/auto_collect/enable_observer" value="true"/>
+  <param name="/mujoco/replay_third_person_camera" value="false" type="bool"/>
+</launch>

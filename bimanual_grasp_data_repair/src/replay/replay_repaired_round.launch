@@ -1,0 +1,17 @@
+<launch>
+  <arg name="scene_file"/>
+  <include file="$(find kuavo_sim_scenarios)/launch/sort_box.launch">
+    <arg name="use_whole_body_ik_reference" value="true"/>
+    <arg name="reference_transport" value="ros"/>
+    <arg name="initial_head_pitch" value="20"/>
+    <arg name="enable_cameras" value="true"/>
+    <arg name="enable_vr_bag_recording" value="false"/>
+  </include>
+  <param name="/legged_robot_scene_param" value="$(arg scene_file)"/>
+  <rosparam param="/simulation_initial_lower_arm_joint_state">
+    [0,0,0,0, -0.6,0,0,-1.0,0,0,0, -0.6,0,0,-1.0,0,0,0]
+  </rosparam>
+  <param name="/auto_collect/enable_observer" value="true"/>
+  <param name="/auto_collect/initial_state/enabled" value="true"/>
+  <param name="/mujoco/replay_third_person_camera" value="true"/>
+</launch>

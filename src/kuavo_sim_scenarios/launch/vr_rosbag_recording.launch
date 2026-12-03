@@ -1,0 +1,7 @@
+<launch>
+  <arg name="output_dir" default="$(find kuavo_sim_scenarios)/../../rosbag"/>
+  <node pkg="kuavo_sim_scenarios" type="vr_rosbag_recorder.py"
+        name="vr_rosbag_recorder" output="screen" respawn="false">
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+</launch>

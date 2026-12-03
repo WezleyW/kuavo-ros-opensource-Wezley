@@ -1,0 +1,51 @@
+<launch>
+  <arg name="scene_file" default="$(find kuavo_assets)/models/biped_s400062/xml/scene_sort_box.xml"/>
+  <!-- A separate synthetic Quest source; normal manual launch files stay intact. -->
+  <include file="$(find kuavo_sim_scenarios)/launch/sort_box.launch">
+    <arg name="use_whole_body_ik_reference" value="true"/>
+    <arg name="initial_knee" value="0"/>
+    <arg name="initial_leg" value="0"/>
+    <arg name="initial_waist_pitch" value="0"/>
+    <arg name="initial_waist_yaw" value="0"/>
+    <arg name="initial_head_yaw" value="0"/>
+    <arg name="initial_head_pitch" value="20"/>
+    <arg name="enable_cameras" value="true"/>
+    <arg name="enable_vr_bag_recording" value="false"/>
+  </include>
+  <!-- Episode-specific spawn geometry is resolved before any node starts. -->
+  <param name="/legged_robot_scene_param" value="$(arg scene_file)"/>
+  <!-- Raised arms avoid sweeping the hands through the table. Radians.
+       This override applies to automated collection only. -->
+  <rosparam param="/simulation_initial_lower_arm_joint_state">
+    [0,0,0,0, -0.6,0,0,-1.0,0,0,0, -0.6,0,0,-1.0,0,0,0]
+  </rosparam>
+  <param name="/mujoco/collection_third_person_camera" value="true"/>
+  <param name="/auto_collect/enable_observer" value="true"/>
+  <param name="/auto_collect/initial_state/enabled" value="true"/>
+  <node pkg="motion_capture_ik" type="pinocchio_velocity_ik_node"
+        name="absolute_velocity_ik" output="screen"
+        launch-prefix="$(find humanoid_controllers)/scripts/whole_body_ik_runtime.sh ik">
+    <param name="robot_version" value="400062" type="int"/>
+    <param name="ctrl_arm_idx" value="2"/>
+    <param name="solver_rate_hz" value="500.0"/>
+    <param name="formal_reference_mirror_rate_hz" value="500.0"/>
+    <param name="target_topic" value="/mm/teleop_tcp_target"/>
+    <param name="enable_takeover" value="true"/>
+    <!-- The collector owns the session; no Quest mapper/arm-mode toggle node. -->
+    <param name="require_external_arm_mode" value="false"/>
+    <param name="strict_target_frame" value="true"/>
+    <param name="tracking_source_mode" value="controller"/>
+    <param name="feasibility_mode" value="active"/>
+    <param name="enable_singularity_escape_constraints" value="false"/>
+    <param name="output_prefix" value="/whole_body_velocity_ik/diagnostics"/>
+    <param name="formal_reference_topic" value="/whole_body_velocity_ik/reference"/>
+    <rosparam command="load" file="$(find motion_capture_ik)/config/fixed_base_18d.yaml"/>
+    <rosparam command="load" file="$(find motion_capture_ik)/config/operating_temporal_experiment.yaml"/>
+    <rosparam command="load" file="$(find motion_capture_ik)/config/teleop_continuity.yaml"/>
+    <rosparam command="load" file="$(find motion_capture_ik)/config/execution_governor.yaml"/>
+    <rosparam command="load" file="$(find motion_capture_ik)/config/s6_motion_profile.yaml" ns="s6_motion_profile"/>
+    <rosparam param="preparation_arm_position">[-0.6,0,0,-1.0,0,0,0,-0.6,0,0,-1.0,0,0,0]</rosparam>
+    <env name="OPENBLAS_NUM_THREADS" value="1"/>
+    <env name="OMP_NUM_THREADS" value="1"/>
+  </node>
+</launch>
